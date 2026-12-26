@@ -69,3 +69,5 @@ dist
 # ________________
 
 typedoc_out
+
+*.tgz

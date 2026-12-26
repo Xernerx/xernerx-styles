@@ -69,6 +69,12 @@ jobs:
             echo "Version ${VERSION} is already published on npm. Skipping npm publish."
           fi
 
+      - name: Pack release tarball
+        run: |
+          rm -f *.tgz
+          pnpm pack
+          ls -la *.tgz
+
       - name: Generate docs
         run: |
           rm -rf typedoc_out
@@ -82,6 +88,7 @@ jobs:
 
       - name: Publish to npmjs.org
         if: steps.pkg.outputs.should_publish == 'true'
+        continue-on-error: true
         run: |
           if [ "${GITHUB_REF##*/}" = "beta" ]; then
             npm publish --tag beta --access public
@@ -121,6 +128,7 @@ jobs:
           tag_name: v${{ steps.pkg.outputs.version }}
           name: ${{ steps.pkg.outputs.name }} v${{ steps.pkg.outputs.version }}
           generate_release_notes: true
+          files: '*.tgz'
         env:
           GITHUB_TOKEN: ${{ secrets.XERNERX_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
 
