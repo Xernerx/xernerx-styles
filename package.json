@@ -1,0 +1,89 @@
+{
+	"name": "@xernerx/styles",
+	"publishConfig": {
+		"access": "public"
+	},
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Official Xernerx Design System CSS tokens, Tailwind CSS v4 base stylesheet, and optional cosmetic surface themes",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"homepage": "https://www.xernerx.com",
+	"files": [
+		"src",
+		"dist",
+		"tokens.css",
+		"globals.css",
+		"cosmetics.css",
+		"postcss.config.mjs"
+	],
+	"sideEffects": [
+		"./tokens.css",
+		"./globals.css",
+		"./cosmetics.css"
+	],
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./tokens.css": "./tokens.css",
+		"./globals.css": "./globals.css",
+		"./cosmetics.css": "./cosmetics.css",
+		"./postcss.config.mjs": "./postcss.config.mjs"
+	},
+	"scripts": {
+		"build": "tsup",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"check:exports": "attw --pack --entrypoints .",
+		"docs": "typedoc",
+		"format": "prettier --write .",
+		"commit": "prettier --write . && pnpm exec changeset",
+		"ship": "changeset version && pnpm run build && git add . && git commit -m \"chore: release\" && changeset tag && git push --follow-tags"
+	},
+	"keywords": [
+		"xernerx",
+		"design-system",
+		"styles",
+		"css",
+		"tokens",
+		"tailwindcss"
+	],
+	"author": "Xernerx Studios",
+	"license": "Apache-2.0",
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=24"
+	},
+	"peerDependencies": {
+		"tailwindcss": "^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"tailwindcss": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@arethetypeswrong/cli": "^0.18.2",
+		"@changesets/cli": "^3.0.3",
+		"@types/node": "^24",
+		"prettier": "^3.10.1",
+		"tailwindcss": "^4.3.5",
+		"tsup": "^8.5.1",
+		"typedoc": "^0.28.20",
+		"typescript": "^5.8.3",
+		"vitest": "^3.2.4"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Xernerx/xernerx-styles.git"
+	}
+}

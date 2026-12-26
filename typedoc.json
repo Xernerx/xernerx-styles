@@ -1,0 +1,9 @@
+{
+	"name": "@xernerx/styles",
+	"entryPoints": ["src/index.ts"],
+	"exclude": ["node_modules", "test", "dist"],
+	"readme": "README.md",
+	"includeVersion": true,
+	"out": "./docs",
+	"json": "./docs/docs.json"
+}
