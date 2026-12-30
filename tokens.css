@@ -1,5 +1,10 @@
 /** @format */
 
+@theme inline {
+	--font-sans: var(--font-fredoka, 'Fredoka'), system-ui, -apple-system, sans-serif;
+	--font-mono: var(--font-cascadia, 'Cascadia Code'), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @theme {
 	--color-accent: var(--accent);
 	--color-accent-hover: var(--hover-accent);
@@ -33,17 +38,30 @@
 }
 
 :root {
+	color-scheme: light;
 	--font-fredoka: 'Fredoka';
 	--font-cascadia: 'Cascadia Code';
 
 	--accent: #8b7cf6;
+	--accent-secondary: #a855f7;
 	--accent-contrast: #fafafa;
-	--accent-readable: #8b7cf6;
+	--accent-readable: var(--accent);
+	--gradient-from: var(--accent);
+	--gradient-to: var(--accent-secondary);
+	--accent-gradient: linear-gradient(135deg, var(--gradient-from) 0%, var(--gradient-to) 100%);
+	--accent-gradient-soft: linear-gradient(135deg, color-mix(in srgb, var(--gradient-from) 16%, transparent) 0%, color-mix(in srgb, var(--gradient-to) 16%, transparent) 100%);
+
+	/* Global Style Profile Tokens (read by ThemeProvider; overridden locally via component props) */
+	--shape: squircle;
+	--animate: linear;
+	--gradient: accent;
+	--glow: pulse;
 
 	--hover-accent: color-mix(in srgb, var(--accent) 85%, white 15%);
-	--active-accent: color-mix(in srgb, var(--accent-readable) 85%, black 15%);
+	--active-accent: color-mix(in srgb, var(--accent-readable, var(--accent)) 85%, black 15%);
 
 	--accent-green: #16a34a;
+	--accent-yellow: #eab308;
 	--accent-orange: #ff6600;
 	--accent-red: #ff3333;
 	--accent-violet: #a855f7;
@@ -67,20 +85,30 @@
 	--muted: var(--text-muted);
 
 	/* Scalers & Spacing Defaults */
-	--text-scale: 14px;
-	--ui-gap: 16px;
+	--text-scale: 1rem;
+	--text-sm: 0.75rem;
+	--text-md: 1rem;
+	--text-lg: 1.25rem;
+	--ui-gap: 1rem;
 	--page-width: 90%;
 	--ui-scale: 100;
 	--ui-zoom: 1;
 
 	/* Safe-Area Insets (viewport-fit=cover) */
-	--safe-top: env(safe-area-inset-top, 0px);
-	--safe-right: env(safe-area-inset-right, 0px);
-	--safe-bottom: env(safe-area-inset-bottom, 0px);
-	--safe-left: env(safe-area-inset-left, 0px);
+	--safe-top: env(safe-area-inset-top, 0rem);
+	--safe-right: env(safe-area-inset-right, 0rem);
+	--safe-bottom: env(safe-area-inset-bottom, 0rem);
+	--safe-left: env(safe-area-inset-left, 0rem);
+}
+
+@supports (color: oklch(from red l c h)) {
+	:root {
+		--accent-secondary: oklch(from var(--accent) l calc(c * 1.08) calc(h + 22));
+	}
 }
 
 html.dark {
+	color-scheme: dark;
 	--background: var(--background-dark);
 	--foreground: var(--foreground-dark);
 	--border: var(--border-dark);
@@ -89,4 +117,5 @@ html.dark {
 	--text-muted: #a1a1aa;
 
 	--accent-green: #39ff14;
+	--accent-yellow: #facc15;
 }

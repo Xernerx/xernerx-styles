@@ -16,12 +16,14 @@
 		"tokens.css",
 		"globals.css",
 		"cosmetics.css",
+		"fonts.css",
 		"postcss.config.mjs"
 	],
 	"sideEffects": [
 		"./tokens.css",
 		"./globals.css",
-		"./cosmetics.css"
+		"./cosmetics.css",
+		"./fonts.css"
 	],
 	"exports": {
 		".": {
@@ -37,6 +39,7 @@
 		"./tokens.css": "./tokens.css",
 		"./globals.css": "./globals.css",
 		"./cosmetics.css": "./cosmetics.css",
+		"./fonts.css": "./fonts.css",
 		"./postcss.config.mjs": "./postcss.config.mjs"
 	},
 	"scripts": {

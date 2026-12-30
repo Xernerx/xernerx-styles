@@ -1,7 +1,7 @@
 /** @format */
 
-/* Opaque Frosted Surfaces & Pills (prevents ambient dot-matrix canvas bleed-through) */
-:is(.rounded-full, .rounded-3xl, .rounded-2xl, .rounded-xl):not(.pointer-events-none):not([class*='blur-']) {
+/* Opaque Frosted Surfaces & Pills (prevents ambient dot-matrix canvas bleed-through across all shapes) */
+:is(.rounded-full, .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-sm, .rounded-none, [class*='corner-shape'], [data-xrx-surface]):not(.pointer-events-none):not([class*='blur-']) {
 	&.bg-\(--foreground\)\/10 {
 		background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
 	}
@@ -62,19 +62,19 @@
 	}
 
 	&.bg-\(--accent\)\/5 {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 6%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 6%, var(--background));
 	}
 	&.bg-\(--accent\)\/10 {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 10%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 10%, var(--background));
 	}
 	&.bg-\(--accent\)\/12 {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 12%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 12%, var(--background));
 	}
 	&.bg-\(--accent\)\/15 {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 15%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 15%, var(--background));
 	}
 	&.bg-\(--accent\)\/20 {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 20%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 20%, var(--background));
 	}
 
 	&.bg-\(--accent-green\)\/5 {
@@ -119,7 +119,7 @@
 	&.hover\:bg-\(--accent\)\/10:hover,
 	&.hover\:bg-\(--accent\)\/15:hover,
 	&.hover\:bg-\(--accent\)\/20:hover {
-		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 18%, var(--background));
+		background-color: color-mix(in srgb, var(--accent) 18%, var(--background));
 	}
 
 	&.hover\:bg-\(--accent-red\)\/10:hover,
@@ -147,32 +147,55 @@
 	}
 }
 
+html[data-accent-readable='true'] :is(.rounded-full, .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-sm, .rounded-none, [class*='corner-shape'], [data-xrx-surface]):not(.pointer-events-none):not([class*='blur-']) {
+	&.bg-\(--accent\)\/5 {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 6%, var(--background));
+	}
+	&.bg-\(--accent\)\/10 {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 10%, var(--background));
+	}
+	&.bg-\(--accent\)\/12 {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 12%, var(--background));
+	}
+	&.bg-\(--accent\)\/15 {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 15%, var(--background));
+	}
+	&.bg-\(--accent\)\/20 {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 20%, var(--background));
+	}
+	&.hover\:bg-\(--accent\)\/10:hover,
+	&.hover\:bg-\(--accent\)\/15:hover,
+	&.hover\:bg-\(--accent\)\/20:hover {
+		background-color: color-mix(in srgb, var(--accent-readable, var(--accent)) 18%, var(--background));
+	}
+}
+
 /* UI Icon Pack Styles */
 html[data-icon-style='duotone'] svg.lucide {
 	fill: color-mix(in srgb, currentColor 18%, transparent);
-	filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-readable, var(--accent)) 28%, transparent));
+	filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--accent-readable, var(--accent)) 28%, transparent));
 }
 
 html[data-icon-style='bold'] svg.lucide {
-	stroke-width: 2.6px !important;
+	stroke-width: 2.6 !important;
 }
 
 html[data-icon-style='precision'] svg.lucide {
-	stroke-width: 1.35px !important;
+	stroke-width: 1.35 !important;
 }
 
 /* Card & Glass Surface Themes */
-html[data-surface-style='crystal'] :is(.rounded-3xl, .rounded-2xl).backdrop-blur-md,
+html[data-surface-style='crystal'] :is(.rounded-3xl, .rounded-2xl, [class*='corner-shape'], [data-xrx-surface]).backdrop-blur-md,
 .xrx-surface-preview-crystal {
 	background-color: color-mix(in srgb, var(--foreground) 42%, color-mix(in srgb, var(--background) 85%, var(--accent))) !important;
 	border-color: color-mix(in srgb, var(--text) 18%, color-mix(in srgb, var(--accent) 32%, transparent)) !important;
 	box-shadow:
-		inset 0 1px 0 0 color-mix(in srgb, var(--text) 24%, transparent),
-		inset 0 0 22px 0 color-mix(in srgb, var(--accent) 8%, transparent),
-		0 8px 28px -8px rgba(0, 0, 0, 0.18) !important;
+		inset 0 0.0625rem 0 0 color-mix(in srgb, var(--text) 24%, transparent),
+		inset 0 0 1.375rem 0 color-mix(in srgb, var(--accent) 8%, transparent),
+		0 0.5rem 1.75rem -0.5rem rgba(0, 0, 0, 0.18) !important;
 }
 
-html[data-surface-style='holographic'] :is(.rounded-3xl, .rounded-2xl).backdrop-blur-md,
+html[data-surface-style='holographic'] :is(.rounded-3xl, .rounded-2xl, [class*='corner-shape'], [data-xrx-surface]).backdrop-blur-md,
 .xrx-surface-preview-holographic {
 	background-image: linear-gradient(
 		135deg,
@@ -182,25 +205,25 @@ html[data-surface-style='holographic'] :is(.rounded-3xl, .rounded-2xl).backdrop-
 	) !important;
 	border-color: color-mix(in srgb, var(--accent) 42%, color-mix(in srgb, var(--text) 15%, transparent)) !important;
 	box-shadow:
-		inset 0 1px 1px 0 color-mix(in srgb, var(--accent) 30%, transparent),
-		0 0 22px -4px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+		inset 0 0.0625rem 0.0625rem 0 color-mix(in srgb, var(--accent) 30%, transparent),
+		0 0 1.375rem -0.25rem color-mix(in srgb, var(--accent) 20%, transparent) !important;
 }
 
-html[data-surface-style='neon'] :is(.rounded-3xl, .rounded-2xl).backdrop-blur-md,
+html[data-surface-style='neon'] :is(.rounded-3xl, .rounded-2xl, [class*='corner-shape'], [data-xrx-surface]).backdrop-blur-md,
 .xrx-surface-preview-neon {
 	background-color: color-mix(in srgb, var(--background) 86%, var(--foreground)) !important;
 	border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important;
 	box-shadow:
-		0 0 18px 0 color-mix(in srgb, var(--accent) 24%, transparent),
-		inset 0 0 14px 0 color-mix(in srgb, var(--accent) 12%, transparent) !important;
+		0 0 1.125rem 0 color-mix(in srgb, var(--accent) 24%, transparent),
+		inset 0 0 0.875rem 0 color-mix(in srgb, var(--accent) 12%, transparent) !important;
 }
 
-html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blur-md,
+html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl, [class*='corner-shape'], [data-xrx-surface]).backdrop-blur-md,
 .xrx-surface-preview-obsidian {
 	background-color: color-mix(in srgb, var(--background) 94%, var(--foreground)) !important;
 	backdrop-filter: none !important;
 	border-color: color-mix(in srgb, var(--border) 22%, transparent) !important;
-	box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--text) 8%, transparent) !important;
+	box-shadow: inset 0 0.0625rem 0 0 color-mix(in srgb, var(--text) 8%, transparent) !important;
 }
 
 /* Profile Cosmetics: Avatar Frame Shaders, Animated Nameplates & Card Themes */
@@ -227,33 +250,33 @@ html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blu
 
 .xrx-avatar-frame-plasma_ring {
 	box-shadow:
-		0 0 0 2px var(--background),
-		0 0 0 4px var(--accent),
-		0 0 18px 3px color-mix(in srgb, var(--accent) 65%, transparent);
+		0 0 0 0.125rem var(--background),
+		0 0 0 0.25rem var(--accent),
+		0 0 1.125rem 0.1875rem color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 .xrx-avatar-frame-holo_crown {
 	box-shadow:
-		0 0 0 2px var(--background),
-		0 0 0 4px color-mix(in srgb, var(--accent) 75%, var(--text)),
-		0 -4px 16px 2px color-mix(in srgb, var(--accent) 55%, transparent),
-		0 4px 16px 2px color-mix(in srgb, var(--text) 30%, transparent);
+		0 0 0 0.125rem var(--background),
+		0 0 0 0.25rem color-mix(in srgb, var(--accent) 75%, var(--text)),
+		0 -0.25rem 1rem 0.125rem color-mix(in srgb, var(--accent) 55%, transparent),
+		0 0.25rem 1rem 0.125rem color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 .xrx-avatar-frame-cyber_hex {
 	box-shadow:
-		0 0 0 2px var(--accent),
-		inset 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent),
-		0 0 14px color-mix(in srgb, var(--accent) 50%, transparent);
-	outline: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent);
-	outline-offset: 3px;
+		0 0 0 0.125rem var(--accent),
+		inset 0 0 0.75rem color-mix(in srgb, var(--accent) 55%, transparent),
+		0 0 0.875rem color-mix(in srgb, var(--accent) 50%, transparent);
+	outline: 0.125rem dashed color-mix(in srgb, var(--accent) 70%, transparent);
+	outline-offset: 0.1875rem;
 }
 
 .xrx-avatar-frame-solar_flare {
 	box-shadow:
-		0 0 0 2px var(--background),
-		0 0 0 4px color-mix(in srgb, var(--accent) 85%, var(--accent-orange)),
-		0 0 24px 5px color-mix(in srgb, var(--accent) 60%, transparent);
+		0 0 0 0.125rem var(--background),
+		0 0 0 0.25rem color-mix(in srgb, var(--accent) 85%, var(--accent-orange)),
+		0 0 1.5rem 0.3125rem color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .xrx-nameplate-aurora_wave {
@@ -269,7 +292,7 @@ html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blu
 
 .xrx-nameplate-synth_horizon {
 	background:
-		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 18%, transparent) 0px, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px, transparent 6px),
+		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 18%, transparent) 0rem, color-mix(in srgb, var(--accent) 18%, transparent) 0.0625rem, transparent 0.0625rem, transparent 0.375rem),
 		linear-gradient(90deg, color-mix(in srgb, var(--accent) 38%, var(--background)), color-mix(in srgb, var(--background) 85%, var(--accent)));
 }
 
@@ -283,8 +306,8 @@ html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blu
 
 .xrx-nameplate-cyber_circuit {
 	background:
-		repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent) 0px, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px, transparent 14px),
-		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 12%, transparent) 0px, color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px, transparent 14px),
+		repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent) 0rem, color-mix(in srgb, var(--accent) 16%, transparent) 0.0625rem, transparent 0.0625rem, transparent 0.875rem),
+		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 12%, transparent) 0rem, color-mix(in srgb, var(--accent) 12%, transparent) 0.0625rem, transparent 0.0625rem, transparent 0.875rem),
 		linear-gradient(135deg, color-mix(in srgb, var(--background) 88%, var(--accent)), color-mix(in srgb, var(--foreground) 65%, var(--accent)));
 }
 
@@ -296,7 +319,7 @@ html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blu
 		color-mix(in srgb, var(--accent) 30%, color-mix(in srgb, var(--foreground) 45%, var(--background))) 100%
 	) !important;
 	border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
-	box-shadow: 0 0 28px -4px color-mix(in srgb, var(--accent) 28%, transparent) !important;
+	box-shadow: 0 0 1.75rem -0.25rem color-mix(in srgb, var(--accent) 28%, transparent) !important;
 }
 
 .xrx-profile-card-celestial {
@@ -309,28 +332,27 @@ html[data-surface-style='obsidian'] :is(.rounded-3xl, .rounded-2xl).backdrop-blu
 .xrx-profile-card-cyber_neon {
 	border-color: color-mix(in srgb, var(--accent) 65%, transparent) !important;
 	box-shadow:
-		0 0 24px 0 color-mix(in srgb, var(--accent) 30%, transparent),
-		inset 0 0 18px 0 color-mix(in srgb, var(--accent) 15%, transparent) !important;
+		0 0 1.5rem 0 color-mix(in srgb, var(--accent) 30%, transparent),
+		inset 0 0 1.125rem 0 color-mix(in srgb, var(--accent) 15%, transparent) !important;
 }
 
 .xrx-profile-card-obsidian_gold {
 	background-color: color-mix(in srgb, var(--background) 92%, var(--foreground)) !important;
 	border-color: color-mix(in srgb, var(--accent) 48%, var(--text)) !important;
-	box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--accent) 45%, transparent) !important;
+	box-shadow: inset 0 0.0625rem 0 0 color-mix(in srgb, var(--accent) 45%, transparent) !important;
 }
 
 /* Custom Toast, Modal & Command Palette Overlay Skins */
 html[data-overlay-skin='hud_tactical'] :is(.xrx-overlay-surface, [role='dialog']),
 .xrx-skin-preview-hud_tactical {
-	border-radius: 1rem !important;
-	border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent) !important;
+	border: 0.09375rem solid color-mix(in srgb, var(--accent) 60%, transparent) !important;
 	background-image:
-		linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, transparent) 0px, transparent 3px),
-		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 4%, transparent) 0px, color-mix(in srgb, var(--accent) 4%, transparent) 1px, transparent 1px, transparent 4px) !important;
+		linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, transparent) 0rem, transparent 0.1875rem),
+		repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 4%, transparent) 0rem, color-mix(in srgb, var(--accent) 4%, transparent) 0.0625rem, transparent 0.0625rem, transparent 0.25rem) !important;
 	box-shadow:
-		0 0 0 1px color-mix(in srgb, var(--background) 80%, transparent),
-		0 0 28px -4px color-mix(in srgb, var(--accent) 32%, transparent),
-		inset 0 2px 0 0 var(--accent) !important;
+		0 0 0 0.0625rem color-mix(in srgb, var(--background) 80%, transparent),
+		0 0 1.75rem -0.25rem color-mix(in srgb, var(--accent) 32%, transparent),
+		inset 0 0.125rem 0 0 var(--accent) !important;
 }
 
 html[data-overlay-skin='frosted_prism'] :is(.xrx-overlay-surface, [role='dialog']),
@@ -343,25 +365,16 @@ html[data-overlay-skin='frosted_prism'] :is(.xrx-overlay-surface, [role='dialog'
 	) !important;
 	border-color: color-mix(in srgb, var(--text) 25%, var(--accent)) !important;
 	box-shadow:
-		inset 0 1.5px 1px 0 color-mix(in srgb, var(--text) 32%, transparent),
-		inset 0 -1px 1px 0 color-mix(in srgb, var(--accent) 35%, transparent),
-		0 16px 40px -8px color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.35)) !important;
+		inset 0 0.09375rem 0.0625rem 0 color-mix(in srgb, var(--text) 32%, transparent),
+		inset 0 -0.0625rem 0.0625rem 0 color-mix(in srgb, var(--accent) 35%, transparent),
+		0 1rem 2.5rem -0.5rem color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.35)) !important;
 }
 
 html[data-overlay-skin='neon_arcade'] :is(.xrx-overlay-surface, [role='dialog']),
 .xrx-skin-preview-neon_arcade {
 	background-color: color-mix(in srgb, var(--background) 93%, var(--foreground)) !important;
-	border: 2px solid var(--accent) !important;
+	border: 0.125rem solid var(--accent) !important;
 	box-shadow:
-		0 0 22px 1px color-mix(in srgb, var(--accent) 45%, transparent),
-		inset 0 0 18px 0 color-mix(in srgb, var(--accent) 22%, transparent) !important;
-}
-
-html[data-overlay-skin='minimal_pill'] :is(.xrx-overlay-surface, [role='dialog']),
-.xrx-skin-preview-minimal_pill {
-	border-radius: 2.25rem !important;
-	border-color: color-mix(in srgb, var(--border) 8%, transparent) !important;
-	box-shadow:
-		0 24px 52px -12px rgba(0, 0, 0, 0.42),
-		inset 0 1px 0 0 color-mix(in srgb, var(--text) 12%, transparent) !important;
+		0 0 1.375rem 0.0625rem color-mix(in srgb, var(--accent) 45%, transparent),
+		inset 0 0 1.125rem 0 color-mix(in srgb, var(--accent) 22%, transparent) !important;
 }

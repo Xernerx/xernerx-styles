@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { XERNERX_ACCENT_PRESETS, XERNERX_CSS_VARS, XERNERX_DARK_TOKENS, XERNERX_DEFAULT_ACCENT, XERNERX_LIGHT_TOKENS } from '../src/index';
 
 describe('@xernerx/styles', () => {
-	it('exports all 27 official Xernerx accent presets', () => {
-		expect(Object.keys(XERNERX_ACCENT_PRESETS)).toHaveLength(27);
+	it('exports all 30 official Xernerx accent presets', () => {
+		expect(Object.keys(XERNERX_ACCENT_PRESETS)).toHaveLength(30);
 		expect(XERNERX_ACCENT_PRESETS.purple).toBe(XERNERX_DEFAULT_ACCENT);
 		expect(XERNERX_LIGHT_TOKENS.background).toBe('#fafafa');
 		expect(XERNERX_DARK_TOKENS.background).toBe('#09090b');
@@ -26,5 +26,7 @@ describe('@xernerx/styles', () => {
 		expect(globals).toContain('.text-\\(--accent\\)');
 		expect(cosmetics).toContain("html[data-surface-style='crystal']");
 		expect(cosmetics).toContain("html[data-overlay-skin='hud_tactical']");
+		expect(cosmetics).toContain(".rounded-md, .rounded-sm, .rounded-none, [class*='corner-shape']");
+		expect(cosmetics).toContain("html[data-surface-style='crystal'] :is(.rounded-3xl, .rounded-2xl, [class*='corner-shape'], [data-xrx-surface]).backdrop-blur-md");
 	});
 });
